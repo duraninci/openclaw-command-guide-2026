@@ -1,0 +1,121 @@
+# OpenClaw Configuration Example
+# Copy to ~/.openclaw/config.yaml
+
+# ============================================
+# MODEL CONFIGURATION
+# ============================================
+
+agents:
+  defaults:
+    model:
+      primary: anthropic/claude-haiku-4-5    # Default: cheap and fast
+    
+    # Model aliases for quick switching
+    models:
+      anthropic/claude-opus-4-5:
+        alias: opus
+      anthropic/claude-sonnet-4-5:
+        alias: sonnet
+      anthropic/claude-haiku-4-5:
+        alias: haiku
+      ollama/llama3.2:3b:
+        alias: local
+      google/gemini-1.5-flash:
+        alias: gemini
+
+# ============================================
+# API KEYS (use environment variables!)
+# ============================================
+
+# Option 1: Environment variables (recommended)
+anthropic:
+  apiKey: ${ANTHROPIC_API_KEY}
+
+# Option 2: Direct (not recommended for shared configs)
+# anthropic:
+#   apiKey: sk-ant-xxxxx
+
+# ============================================
+# WORKSPACE
+# ============================================
+
+workspace:
+  path: ~/clawd
+
+# ============================================
+# HEARTBEAT (Background Checks)
+# ============================================
+
+heartbeat:
+  every: 1h                           # Check every hour
+  model: ollama/llama3.2:3b           # Use free local model
+  prompt: "Check HEARTBEAT.md. If nothing needs attention, reply HEARTBEAT_OK."
+
+# ============================================
+# PROMPT CACHING
+# ============================================
+
+cache:
+  enabled: true
+  ttl: 5m                             # Cache for 5 minutes
+
+# ============================================
+# LOCAL MODELS (Ollama)
+# ============================================
+
+models:
+  ollama:
+    enabled: true
+    baseUrl: http://localhost:11434
+
+# ============================================
+# MESSAGING CHANNELS
+# ============================================
+
+# Telegram
+telegram:
+  enabled: false                      # Set to true to enable
+  botToken: ${TELEGRAM_BOT_TOKEN}
+  allowedUsers:
+    - 123456789                       # Your Telegram user ID
+
+# Discord
+discord:
+  enabled: false
+  botToken: ${DISCORD_BOT_TOKEN}
+  allowedGuilds:
+    - 123456789                       # Your server ID
+
+# Slack
+slack:
+  enabled: false
+  appToken: ${SLACK_APP_TOKEN}        # xapp-...
+  botToken: ${SLACK_BOT_TOKEN}        # xoxb-...
+
+# WhatsApp
+whatsapp:
+  enabled: false
+  sessionPath: ~/.openclaw/whatsapp-session
+
+# ============================================
+# RATE LIMITS & SAFETY
+# ============================================
+
+rate_limits:
+  requests_per_minute: 20
+  daily_budget: 10.00                 # Alert at this daily spend
+  monthly_budget: 300.00              # Alert at this monthly spend
+
+# ============================================
+# LOGGING
+# ============================================
+
+logging:
+  level: info                         # debug, info, warn, error
+  file: ~/.openclaw/logs/openclaw.log
+
+# ============================================
+# TIMEZONE
+# ============================================
+
+timezone: America/New_York
